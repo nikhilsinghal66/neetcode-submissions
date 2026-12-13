@@ -21,19 +21,21 @@ public:
 
 class Solution {
 public:
-    unordered_map<Node*,Node*> mpp;
+    void dfs(Node* node,unordered_map<Node*,Node*> &mpp){
+        for(auto it:node->neighbors){
+            if(mpp.find(it)==mpp.end()){
+                mpp[it]=new Node(it->val);
+                dfs(it,mpp);
+            }
+            mpp[node]->neighbors.push_back(mpp[it]);
+        }
+    }
+
     Node* cloneGraph(Node* node) {
-        if(node==NULL){
-            return NULL;
-        }
-        if(mpp.find(node)!=mpp.end()){
-            return mpp[node];
-        }
-        Node* clone=new Node(node->val);
-        mpp[node]=clone;
-        for(Node* newNode:node->neighbors){
-            clone->neighbors.push_back(cloneGraph(newNode));
-        }
-        return clone;
+        if(node==NULL) return node;
+        unordered_map<Node*,Node*> mpp;
+        mpp[node]=new Node(node->val);
+        dfs(node,mpp);
+        return mpp[node];
     }
 };
